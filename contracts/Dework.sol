@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity 0.8.34;
 
-import { FreelancerProfile, EmployerProfile } from "./type/Dework.sol";
+import { 
+    FreelancerProfile, 
+    EmployerProfile,
+    CreateJobListingInput
+
+} from "./type/DeworkTypes.sol";
 
 contract Dework {
 
@@ -13,6 +18,11 @@ contract Dework {
     EmployerProfile[] public employerProfiles;
 
     mapping (uint256 => address) public freelancerIdToAddress;
+    mapping (uint256 => address) public employerIdToAddress;
+
+    // It is use to show message to the frontend that user should be registered
+    event FreelancerProfilesRegistered(uint256 freelancerId, address caller);
+    event EmployerProfilesRegistered(uint256 employerId, address caller);
 
 
     constructor (address _initialOwner){
@@ -57,6 +67,8 @@ contract Dework {
 
         freelancerProfiles.push(freelancerProfile);
         freelancerIdToAddress[freelancerId] = msg.sender;
+
+        emit FreelancerProfilesRegistered(freelancerId, msg.sender);
     }
 
     // Insert a new freelancer in a employerProfiles array
@@ -74,7 +86,10 @@ contract Dework {
         });
 
         employerProfiles.push(employerProfile);
-        freelancerIdToAddress[employerId] = msg.sender;
+        employerIdToAddress[employerId] = msg.sender;
+
+
+        emit EmployerProfilesRegistered(employerId, msg.sender);
     }
 
 
@@ -86,5 +101,15 @@ contract Dework {
     // Get all employers
     function getEmployersProfiles() public  view  returns(EmployerProfile[] memory){
         return  employerProfiles;
+    }
+
+
+
+
+    function createJobListing(
+        uint256 employerId,
+        CreateJobListingInput calldata jobListingInput
+    ) external  payable {
+
     }
 }
