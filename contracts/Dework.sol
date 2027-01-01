@@ -1,14 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity 0.8.34;
 
-import { FreelancerProfile } from "./type/Dework.sol";
+import { FreelancerProfile, EmployerProfile } from "./type/Dework.sol";
 
 contract Dework {
 
 
     uint256 connectFee;
     address public initialOwner;
+
     FreelancerProfile[] public  freelancerProfiles;
+    EmployerProfile[] public employerProfiles;
+
+    mapping (uint256 => address) public freelancerIdToAddress;
 
 
     constructor (address _initialOwner){
@@ -20,6 +24,14 @@ contract Dework {
 
     function getNumberOfRegisterFreelancers() public  view  returns (uint256) {
         return freelancerProfiles.length;
+    }
+
+
+
+    // Get total size of employerProfiles array
+
+    function getNumberOfRegisterEmployers() public  view  returns (uint256) {
+        return employerProfiles.length;
     }
 
 
@@ -44,11 +56,35 @@ contract Dework {
         });
 
         freelancerProfiles.push(freelancerProfile);
+        freelancerIdToAddress[freelancerId] = msg.sender;
+    }
+
+    // Insert a new freelancer in a employerProfiles array
+    function registerEmployersProfiles(
+        string calldata  name
+    ) external  {
+
+        uint256 employerId = getNumberOfRegisterEmployers();
+
+        EmployerProfile  memory employerProfile = EmployerProfile({
+            id : employerId,
+            name : name,
+            wallet: msg.sender,
+            isHiring: false
+        });
+
+        employerProfiles.push(employerProfile);
+        freelancerIdToAddress[employerId] = msg.sender;
     }
 
 
-    // Get all freelancer
+    // Get all freelancers
     function getFreelancerProfiles() public  view  returns(FreelancerProfile[] memory){
         return  freelancerProfiles;
+    }
+
+    // Get all employers
+    function getEmployersProfiles() public  view  returns(EmployerProfile[] memory){
+        return  employerProfiles;
     }
 }

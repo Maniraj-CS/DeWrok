@@ -10,3 +10,11 @@ struct FreelancerProfile {
     address wallet;
     uint256 hourlyRatePerWei;
 }
+
+
+struct EmployerProfile {
+    uint256 id;
+    string name;
+    address wallet;
+    bool isHiring;
+}
