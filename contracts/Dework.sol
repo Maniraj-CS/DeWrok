@@ -4,8 +4,8 @@ pragma solidity 0.8.34;
 import { 
     FreelancerProfile, 
     EmployerProfile,
-    CreateJobListingInput
-
+    CreateJobListingInput,
+    JobListing
 } from "./type/DeworkTypes.sol";
 
 contract Dework {
@@ -25,6 +25,9 @@ contract Dework {
     event EmployerProfilesRegistered(uint256 employerId, address caller);
 
 
+    error Dework_IncorrectJobCreationFee(uint256 expectedFee, uint256 actualFee);
+
+
     constructor (address _initialOwner){
         initialOwner = _initialOwner;
     }
@@ -39,9 +42,13 @@ contract Dework {
 
 
     // Get total size of employerProfiles array
-
     function getNumberOfRegisterEmployers() public  view  returns (uint256) {
         return employerProfiles.length;
+    }
+
+
+    function getCreatingJobList(uint256 employerId) public view returns(uint256){
+        return employerProfiles[employerId].jobListings.length;
     }
 
 
@@ -82,7 +89,8 @@ contract Dework {
             id : employerId,
             name : name,
             wallet: msg.sender,
-            isHiring: false
+            isHiring: false,
+            jobListings: new JobListing[](0)
         });
 
         employerProfiles.push(employerProfile);
@@ -103,6 +111,10 @@ contract Dework {
         return  employerProfiles;
     }
 
+    // Get single Employer
+    function _getEmployerProfile(uint256 employerId) internal view  returns(EmployerProfile storage){
+        return  employerProfiles[employerId];
+    }
 
 
 
@@ -111,5 +123,27 @@ contract Dework {
         CreateJobListingInput calldata jobListingInput
     ) external  payable {
 
+        if (msg.value != jobListingInput.fixedPriceInWei){
+            revert Dework_IncorrectJobCreationFee(jobListingInput.fixedPriceInWei , msg.value);
+        }
+
+        EmployerProfile storage employerProfile = _getEmployerProfile(employerId);
+
+        JobListing memory newJob = JobListing({
+            id : getCreatingJobList(employerId),
+            title : jobListingInput.title,
+            description : jobListingInput.jobDescription,
+            deadlineTimestamp : jobListingInput.deadlineTimestamp,
+            isOpen: true,
+            fixedPriceInWei: jobListingInput.fixedPriceInWei,
+            hiredFreelancerId : 0,
+            hiredFreelancer: false,
+            isPaid: false
+        });
+
+        employerProfile.jobListings.push(newJob);
     }
+
+
+
 }

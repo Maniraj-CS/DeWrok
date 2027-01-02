@@ -17,6 +17,22 @@
 				"type": "constructor"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "expectedFee",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "actualFee",
+						"type": "uint256"
+					}
+				],
+				"name": "Dework_IncorrectJobCreationFee",
+				"type": "error"
+			},
+			{
 				"anonymous": false,
 				"inputs": [
 					{
@@ -75,7 +91,7 @@
 							},
 							{
 								"internalType": "uint256",
-								"name": "deadline",
+								"name": "deadlineTimestamp",
 								"type": "uint256"
 							},
 							{
@@ -211,6 +227,25 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "employerId",
+						"type": "uint256"
+					}
+				],
+				"name": "getCreatingJobList",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "getEmployersProfiles",
 				"outputs": [
@@ -235,6 +270,58 @@
 								"internalType": "bool",
 								"name": "isHiring",
 								"type": "bool"
+							},
+							{
+								"components": [
+									{
+										"internalType": "uint256",
+										"name": "id",
+										"type": "uint256"
+									},
+									{
+										"internalType": "string",
+										"name": "title",
+										"type": "string"
+									},
+									{
+										"internalType": "string",
+										"name": "description",
+										"type": "string"
+									},
+									{
+										"internalType": "uint256",
+										"name": "deadlineTimestamp",
+										"type": "uint256"
+									},
+									{
+										"internalType": "bool",
+										"name": "isOpen",
+										"type": "bool"
+									},
+									{
+										"internalType": "uint256",
+										"name": "fixedPriceInWei",
+										"type": "uint256"
+									},
+									{
+										"internalType": "uint256",
+										"name": "hiredFreelancerId",
+										"type": "uint256"
+									},
+									{
+										"internalType": "bool",
+										"name": "hiredFreelancer",
+										"type": "bool"
+									},
+									{
+										"internalType": "bool",
+										"name": "isPaid",
+										"type": "bool"
+									}
+								],
+								"internalType": "struct JobListing[]",
+								"name": "jobListings",
+								"type": "tuple[]"
 							}
 						],
 						"internalType": "struct EmployerProfile[]",
@@ -387,26 +474,27 @@
 			"bytecodeHash": "ipfs"
 		},
 		"optimizer": {
-			"enabled": false,
+			"enabled": true,
 			"runs": 200
 		},
-		"remappings": []
+		"remappings": [],
+		"viaIR": true
 	},
 	"sources": {
 		"contracts/Dework.sol": {
-			"keccak256": "0x3a12601660ecd13550db91dfd3ff897ee8574686c3776a1a3f2c44db17d2088e",
+			"keccak256": "0xf59e7301cad33695d3b3d82d8ed31cef7984876c5f1c717c6b244ee0be559400",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://3aa7aa22b0c06408606b6d025cc2df10b27e8928802f8e3ee807f684c0ad20ab",
-				"dweb:/ipfs/QmeQntV9P6dQq7BvdG8j9KoJWGVEwMEwSQCXqdmgrPXRSz"
+				"bzz-raw://1810be4ee0c1475eb9f7574370ca54910b579060be9938d58f293a6377ed609a",
+				"dweb:/ipfs/QmcQbw5hR86hoKrDLkJrHcwPMsp4pKotbYVMDUMheP36UK"
 			]
 		},
 		"contracts/type/DeworkTypes.sol": {
-			"keccak256": "0x5838150bb8e25ccbe5e3002c093c5c96e2e2eb1fcc463aadd34cae7353452bd3",
+			"keccak256": "0x3a3102956fa0a8a26bc58be91c89a3ef840398259905103714d9c67bbc63809c",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://545b2d0d6003001883a1ba91c7a587fab0bba547ca63ac5c735b5c8f0ffc11f5",
-				"dweb:/ipfs/QmVw8GUqw4brFoDGJyoc36edtkeKGthhvvbhNpUPM7fTSf"
+				"bzz-raw://5861d6ef2df26ec38d501eaf31f274c147c91cc455c0080f304dc9832fef5171",
+				"dweb:/ipfs/QmTL5f857SVQ4jiNzNeSYjnFaUz8MFurPVAA9QgRGxSJ7R"
 			]
 		}
 	},
